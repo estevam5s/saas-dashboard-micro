@@ -1,0 +1,3 @@
+SaaSBoard é um modelo de painel SaaS gratuito, de código aberto e de qualidade premium criado com o Meku - AI Web App Builder. Ele vem com páginas e componentes essenciais que você precisa para rastrear KPIs, gerenciar métricas SaaS e projetar painéis profissionais para seu produto, negócio ou startup.
+
+Se você está procurando um modelo de painel SaaS de alta qualidade, visualmente atraente e rico em recursos para iniciar seu próximo projeto, o SaaSBoard é a escolha perfeita e o ponto de partida para você!
