@@ -29,8 +29,8 @@ export async function POST(req: Request) {
     success_url: `${siteUrl()}/app/billing?success=1`,
     cancel_url: `${siteUrl()}/app/billing?canceled=1`,
     allow_promotion_codes: true,
-    "subscription_data[metadata][user_id]": user.id, "subscription_data[metadata][slug]": slug,
-    "metadata[user_id]": user.id, "metadata[slug]": slug, "metadata[cycle]": cycle || "month",
+    "subscription_data[metadata][user_id]": user.id, "subscription_data[metadata][slug]": slug, "subscription_data[metadata][app]": "saasboard",
+    "metadata[user_id]": user.id, "metadata[slug]": slug, "metadata[cycle]": cycle || "month", "metadata[app]": "saasboard",
   })
   return NextResponse.json({ url: session.url })
 }

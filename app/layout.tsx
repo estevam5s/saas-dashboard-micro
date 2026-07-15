@@ -1,4 +1,6 @@
 import "./globals.css"
+import ChatWidgetMount from "@/components/ChatWidgetMount";
+import { ScrollFX } from "@/components/scroll-fx";
 import { Inter } from "next/font/google"
 import type React from "react"
 import { AuthProvider } from "@/contexts/auth-context"
@@ -15,9 +17,9 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className="dark">
-      <body className={inter.className}>
+      <body className={inter.className}><ScrollFX />
         <AuthProvider>{children}</AuthProvider>
-      </body>
+      <ChatWidgetMount appName="SaaSBoard" accent="#6366f1" /></body>
     </html>
   )
 }

@@ -18,6 +18,7 @@ interface AuthCtx {
   isAdmin: boolean
   hasAccess: boolean
   signIn: (e: string, p: string) => Promise<{ error: any }>
+  signInWithGoogle: () => Promise<{ error: any }>
   signUp: (e: string, p: string, name: string) => Promise<{ error: any }>
   signOut: () => Promise<void>
   reload: () => Promise<void>
@@ -63,6 +64,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!error) await loadSub()
     return { error }
   }
+
+  const signInWithGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/app` } })
+    return { error }
+  }
   const signUp = async (email: string, password: string, full_name: string) => {
     const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name } } })
     if (error) return { error }
@@ -75,7 +81,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const hasAccess = isAdmin || !!sub?.has_access
 
   return (
-    <Ctx.Provider value={{ user, loading, sub, isAdmin, hasAccess, signIn, signUp, signOut, reload: loadSub }}>
+    <Ctx.Provider value={{ user, loading, sub, isAdmin, hasAccess, signIn, signInWithGoogle, signUp, signOut, reload: loadSub }}>
       {children}
     </Ctx.Provider>
   )
