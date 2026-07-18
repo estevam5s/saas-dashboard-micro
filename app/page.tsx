@@ -7,6 +7,8 @@ import { HomePricing } from "@/components/home-pricing"
 import { NavAuth } from "@/components/nav-auth"
 import { MobileMenu } from "@/components/mobile-menu"
 import { SiteFooter } from "@/components/site-footer"
+import { GradientBars } from "@/components/gradient-bars"
+import { FeedbackWidget } from "@/components/feedback-widget"
 
 const DEMO = [
   { date: "Jan", mrr: 4200 }, { date: "Fev", mrr: 5100 }, { date: "Mar", mrr: 6300 },
@@ -44,26 +46,26 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative px-6 pt-20 pb-24 overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full bg-brand/15 blur-[120px]" />
-        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs text-brand-light">
-              <BarChart3 className="size-3.5" /> Painel de métricas de SaaS
-            </span>
-            <h1 className="mt-6 text-4xl sm:text-5xl font-bold tracking-tight text-white">
-              Saiba a saúde do seu SaaS <span className="text-brand-light">num só painel</span>.
-            </h1>
-            <p className="mt-5 text-lg text-slate-400 max-w-xl">
-              MRR, ARR, churn, LTV, CAC e crescimento — calculados automaticamente. Pare de montar planilhas e tome decisões com dados.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <Link href="/login?mode=signup" className="px-6 py-3 rounded-lg bg-brand hover:bg-brand-dark text-white font-medium flex items-center justify-center gap-2">Começar grátis <ArrowRight className="size-4" /></Link>
-              <a href="#planos" className="px-6 py-3 rounded-lg border border-white/10 hover:bg-white/5 text-white font-medium text-center">Ver planos</a>
-            </div>
-            <p className="mt-4 text-xs text-slate-600">7 dias grátis no nível Pro · Sem cartão · Preço fixo (sem % do MRR)</p>
+      <section className="relative flex flex-col items-center overflow-hidden px-6 pt-20 pb-24">
+        <GradientBars />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#0a0a12]/40 via-[#0a0a12]/70 to-[#0a0a12]" />
+        <div className="relative z-10 mx-auto w-full max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-brand-light backdrop-blur-sm">
+            <BarChart3 className="size-3.5" /> Painel de métricas de SaaS
+          </span>
+          <h1 className="mt-8 leading-tight tracking-tight text-white">
+            <span className="block text-[clamp(1.75rem,6vw,3.5rem)] font-semibold">Saiba a saúde do seu SaaS</span>
+            <span className="block font-serif text-[clamp(1.75rem,6vw,3.5rem)] italic text-brand-light">num só painel.</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-slate-300">
+            MRR, ARR, churn, LTV, CAC e crescimento — calculados automaticamente. Pare de montar planilhas e decida com dados.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/login?mode=signup" className="flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark">Começar grátis <ArrowRight className="size-4" /></Link>
+            <a href="#planos" className="rounded-lg border border-white/15 px-6 py-3 text-center font-medium text-white transition hover:bg-white/5">Ver planos</a>
           </div>
-          <div className="rounded-3xl border border-white/8 bg-white/[0.02] p-6">
+          <p className="mt-4 text-xs text-slate-500">7 dias grátis no nível Pro · Sem cartão · Preço fixo (sem % do MRR)</p>
+          <div className="mx-auto mt-10 max-w-lg rounded-3xl border border-white/10 bg-[#0a0a12]/70 p-6 text-left backdrop-blur-md">
             <div className="flex items-center justify-between mb-1">
               <span className="text-sm text-slate-400">MRR — últimos 6 meses</span>
               <span className="text-xs text-brand-light flex items-center gap-1"><TrendingUp className="size-3.5" /> +181%</span>
@@ -127,6 +129,7 @@ export default function Home() {
       </section>
 
       <SiteFooter />
+      <FeedbackWidget />
     </main>
   )
 }
